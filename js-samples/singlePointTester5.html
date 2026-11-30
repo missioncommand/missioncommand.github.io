@@ -10,7 +10,6 @@
   <script src="dist/C5Ren.umd.js" type="text/javascript"></script>
   
 
-
   <style>
     /* Global layout and typography */
     body {
@@ -251,8 +250,8 @@
 
 	// Global block list of short modifier codes to suppress
 	var BLOCKED_MODIFIERS = [
-	  "A", "B", "D", "E", "R", "R2", "S", "S2", 
-	  "AB", "AG", "AH", "AI", "AK", "AL", "AS", "AV", "AW", "AX", "AY"
+		"A", "B", "D", "E", "R", "R2", "S", "S2", 
+		"AB", "AG", "AH", "AI", "AK", "AL", "AS", "AV", "AW", "AX", "AY"
 	];
 	
 	// Example placeholders for MIL-STD modifiers
@@ -265,8 +264,8 @@
 		"AO": "A:BBB-CC",
 		"J": "A1",
 		"K": "FO",
-    "AM": "500,1000,1500",
-    "AN": "325,45"
+		"AM": "500,1000,1500",
+		"AN": "325,45"
 	};
 
 	// Global map to hold currently typed manual modifier values
@@ -842,7 +841,20 @@
     img.src = url;
   }
 
-  
+    function updateAlternateModeSettings()
+    {
+        if(document.getElementById("cbAlternateIndicator").checked)
+        {
+          C5Ren.RendererSettings.getInstance().setOperationalConditionModifierType(C5Ren.RendererSettings.OperationalConditionModifierType_SLASH);
+          C5Ren.RendererSettings.getInstance().setSeaMineRenderMethod(C5Ren.RendererSettings.SeaMineRenderMethod_ALT);
+        }
+        else
+        {
+          C5Ren.RendererSettings.getInstance().setOperationalConditionModifierType(C5Ren.RendererSettings.OperationalConditionModifierType_BAR);
+          C5Ren.RendererSettings.getInstance().setSeaMineRenderMethod(C5Ren.RendererSettings.SeaMineRenderMethod_MEDAL);
+        }
+        refreshCurrentSymbolPreview();
+    }
 
     function updateSMLists() {
       var updated = false;
@@ -853,38 +865,40 @@
         var cm1 = document.getElementById("lbS1").value;
         var cm2 = document.getElementById("lbS2").value;
 
+        // --- S1 MODIFIERS ---
         var myList = document.getElementById("lbS1Mod");
         var s1OldName = myList.name;
-        var s1NewName = version + "-S1-" + cm1 + "-" + ss;
-        if(s1OldName != s1NewName) {
-          if(cm1 > 0)
-            ss = 0;
 
-          var list = C5Ren.SectorModUtils.getInstance().getSectorModList(version,ss,1);
+        // Use a separate local variable so we don't corrupt "ss"
+        var targetSS1 = (cm1 > 0) ? 0 : ss;
+        var s1NewName = version + "-S1-" + cm1 + "-" + targetSS1;
+
+        if(s1OldName != s1NewName) {
+          var list = C5Ren.SectorModUtils.getInstance().getSectorModList(version, targetSS1, 1);
 
           myList.options.length = 0;
           list.forEach((item, index) => {
-            myList.options.add(new Option(item[0] + " - " + item[1],item[0]));
+            myList.options.add(new Option(item[0] + " - " + item[1], item[0]));
           });
           myList.name = s1NewName;
           myList.selectedIndex = 0;
           updated = true;
         }
 
+        // --- S2 MODIFIERS ---
         myList = document.getElementById("lbS2Mod");
         var s2OldName = myList.name;
-        var s2NewName = version + "-S2-" + cm2 + "-" + ss;
-        if(s2OldName != s2NewName) {
-          if(cm2 > 0)
-            ss = 0;
-          else
-            ss = C5Ren.SymbolID.getSymbolSet(symbolID);
 
-          var list2 = C5Ren.SectorModUtils.getInstance().getSectorModList(version,ss,2);
+        // Use a separate local variable here as well
+        var targetSS2 = (cm2 > 0) ? 0 : ss;
+        var s2NewName = version + "-S2-" + cm2 + "-" + targetSS2;
+
+        if(s2OldName != s2NewName) {
+          var list2 = C5Ren.SectorModUtils.getInstance().getSectorModList(version, targetSS2, 2);
 
           myList.options.length = 0;
           list2.forEach((item, index) => {
-            myList.options.add(new Option(item[0] + " - " + item[1],item[0]));
+            myList.options.add(new Option(item[0] + " - " + item[1], item[0]));
           });
 
           myList.name = s2NewName;
@@ -901,7 +915,13 @@
 	function buildSymbolTree(version)
 	{
 		buildSymbolTreeData(version);
-		renderSymbolTree();
+
+    // Read any existing filter text from the search input
+    var searchInput = document.getElementById("symbolSearch");
+    var currentFilter = searchInput ? searchInput.value : "";
+
+		// Render the new version's tree with the existing search filter applied
+    renderSymbolTree(currentFilter);
 	}
 
 	function buildSymbolTreeData(version) {
@@ -1018,7 +1038,10 @@
         return; // skip this symbol set entirely
       }
 
-      html += "<details style='margin-left:4px;' open>";
+      // Check if user is searching (open if searching, collapsed on default load)
+      var isOpen = q.length > 0 ? " open" : "";
+
+      html += "<details style='margin-left:4px;'" + isOpen + ">";
       html += "<summary style='cursor:pointer;'>" + setEntry.name + " (SS " + setEntry.ssKey + ")</summary>";
       html += "<ul style='list-style:none; padding-left:12px; margin:4px 0;'>";
 
@@ -1559,17 +1582,17 @@
             <option>0-Unknown</option>
             <option>1-Dummy</option>
             <option>2-HQ</option>
-            <option>3-D/HQ</option>
-            <option>4-TF</option>
-            <option>5-D/TF</option>
-            <option>6-TF/HQ</option>
-            <option>7-D/TF/HQ</option>
-            <option>8-UM</option>
-            <option>9-UM-A</option>
-            <option>A-UM-RP</option>
-            <option>B-UM/D</option>
-            <option>C-UM-A/D</option>
-            <option>D-UM-RP/D</option>
+            <option title="Dummy / HQ">3-D/HQ</option>
+            <option title="Task Force">4-TF</option>
+            <option title="Dummy / Task Force">5-D/TF</option>
+            <option title="Task Force / HQ">6-TF/HQ</option>
+            <option title="Dummy / Task Force / HQ">7-D/TF/HQ</option>
+            <option title="Unmanned Marker">8-UM</option>
+            <option title="Unmanned Marker - Autonomous">9-UM-A</option>
+            <option title="Unmanned Marker - Remotely Piloted">A-UM-RP</option>
+            <option title="Unmanned Marker / Dummy">B-UM/D</option>
+            <option title="Unmanned Marker - Autonomous / Dummy">C-UM-A/D</option>
+            <option title="Unmanned Marker - Remotely Piloted / Dummy">D-UM-RP/D</option>
           </select>
         </div>
         <div class="form-col">
@@ -1691,17 +1714,18 @@
         </div>
 
         <div style="margin-top: 8px;">
-          <label><input id="cbLabels" type="checkbox"  onchange="toggleModifiersPanel(this);" /> Include labels / modifiers</label><br />
+          <label><input id="cbLabels" type="checkbox"  onchange="toggleModifiersPanel(this);" /> Include labels / amplifiers</label><br />
           
           <!-- Collapsible Manual Modifier Form -->
 			<div id="manualModifiersPanel" class="modifiers-group" style="display: none;">
-			  <h4>Customize Modifiers:</h4>
+			  <h4>Customize Amplifiers:</h4>
 			  <!-- JavaScript dynamically generates text boxes here depending on SIDC capability -->
 			</div>
 
 			<label><input id="cbKeepUnitRatio" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Keep unit ratio</label><br />
           <label><input id="cbDrawAsIcon" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw as icon</label><br />
           <label><input id="cbScaleMainIcon" type="checkbox" checked  onchange="refreshCurrentSymbolPreview();" /> Scale internal symbol</label><br />
+          <label><input id="cbAlternateIndicator" type="checkbox" onchange="updateAlternateModeSettings();" /> Alternate Rendering for Operational Condition</label><br />
           <label><input id="cbDrawOutline" type="checkbox"  onchange="refreshCurrentSymbolPreview();" /> Draw outline around symbol</label>
         </div>
 
