@@ -810,12 +810,16 @@
 <span class="source-line-no">797</span><span id="line-797">                    returnVal = SymbolID.setEntityCode(returnVal,270801);//Mined Area</span>
 <span class="source-line-no">798</span><span id="line-798">                    returnVal = SymbolID.setHQTFD(returnVal,SymbolID.HQTFD_FeintDummy);</span>
 <span class="source-line-no">799</span><span id="line-799">                    break;</span>
-<span class="source-line-no">800</span><span id="line-800">            }</span>
-<span class="source-line-no">801</span><span id="line-801">            return returnVal;</span>
-<span class="source-line-no">802</span><span id="line-802">        }</span>
-<span class="source-line-no">803</span><span id="line-803">        else return symbolID;</span>
-<span class="source-line-no">804</span><span id="line-804">    }</span>
-<span class="source-line-no">805</span><span id="line-805">}</span>
+<span class="source-line-no">800</span><span id="line-800">                case 150301://Occupied Assembly Area with Offset Unit (APP6D Only)</span>
+<span class="source-line-no">801</span><span id="line-801">                case 150302://Occupied Assembly Area with Offset Units (APP6D Only)</span>
+<span class="source-line-no">802</span><span id="line-802">                    returnVal = SymbolID.setEntityCode(returnVal,150300);//Occupied Assembly Area (APP6D Only)</span>
+<span class="source-line-no">803</span><span id="line-803">                    break;</span>
+<span class="source-line-no">804</span><span id="line-804">            }</span>
+<span class="source-line-no">805</span><span id="line-805">            return returnVal;</span>
+<span class="source-line-no">806</span><span id="line-806">        }</span>
+<span class="source-line-no">807</span><span id="line-807">        else return symbolID;</span>
+<span class="source-line-no">808</span><span id="line-808">    }</span>
+<span class="source-line-no">809</span><span id="line-809">}</span>
 
 
 

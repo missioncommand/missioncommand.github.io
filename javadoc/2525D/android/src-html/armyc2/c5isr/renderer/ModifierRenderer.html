@@ -5644,7 +5644,7 @@
 <span class="source-line-no">5631</span><span id="line-5631">            {</span>
 <span class="source-line-no">5632</span><span id="line-5632"></span>
 <span class="source-line-no">5633</span><span id="line-5633">                //Only Command &amp; Control has AA; ec.equals("110000").  Always in the middle of the unit.</span>
-<span class="source-line-no">5634</span><span id="line-5634">                if(modifiers.containsKey(Modifiers.AA_SPECIAL_C2_HQ))</span>
+<span class="source-line-no">5634</span><span id="line-5634">                if(modifiers.containsKey(Modifiers.AA_SPECIAL_C2_HQ) &amp;&amp; SymbolUtilities.hasModifier(symbolID, Modifiers.AA_SPECIAL_C2_HQ))</span>
 <span class="source-line-no">5635</span><span id="line-5635">                {</span>
 <span class="source-line-no">5636</span><span id="line-5636">                    temp = modifiers.get(Modifiers.AA_SPECIAL_C2_HQ);</span>
 <span class="source-line-no">5637</span><span id="line-5637">                    if(temp != null &amp;&amp; !temp.isEmpty())</span>
@@ -6570,7 +6570,7 @@
 <span class="source-line-no">6557</span><span id="line-6557">            {</span>
 <span class="source-line-no">6558</span><span id="line-6558"></span>
 <span class="source-line-no">6559</span><span id="line-6559">                //Only Command &amp; Control has AA; ec.equals("110000").  Always in the middle of the unit.</span>
-<span class="source-line-no">6560</span><span id="line-6560">                if(modifiers.containsKey(Modifiers.AA_SPECIAL_C2_HQ))</span>
+<span class="source-line-no">6560</span><span id="line-6560">                if(modifiers.containsKey(Modifiers.AA_SPECIAL_C2_HQ) &amp;&amp; SymbolUtilities.hasModifier(symbolID, Modifiers.AA_SPECIAL_C2_HQ))</span>
 <span class="source-line-no">6561</span><span id="line-6561">                {</span>
 <span class="source-line-no">6562</span><span id="line-6562">                    temp = modifiers.get(Modifiers.AA_SPECIAL_C2_HQ);</span>
 <span class="source-line-no">6563</span><span id="line-6563">                    if(temp != null &amp;&amp; !temp.isEmpty())</span>
@@ -7777,7 +7777,7 @@
 <span class="source-line-no">7764</span><span id="line-7764">            {</span>
 <span class="source-line-no">7765</span><span id="line-7765"></span>
 <span class="source-line-no">7766</span><span id="line-7766">                //Only Command &amp; Control has AA; ec.equals("110000").  Always in the middle of the unit.</span>
-<span class="source-line-no">7767</span><span id="line-7767">                if(modifiers.containsKey(Modifiers.AA_SPECIAL_C2_HQ))</span>
+<span class="source-line-no">7767</span><span id="line-7767">                if(modifiers.containsKey(Modifiers.AA_SPECIAL_C2_HQ) &amp;&amp; SymbolUtilities.hasModifier(symbolID, Modifiers.AA_SPECIAL_C2_HQ))</span>
 <span class="source-line-no">7768</span><span id="line-7768">                {</span>
 <span class="source-line-no">7769</span><span id="line-7769">                    temp = modifiers.get(Modifiers.AA_SPECIAL_C2_HQ);</span>
 <span class="source-line-no">7770</span><span id="line-7770">                    if(temp != null &amp;&amp; !temp.isEmpty())</span>
